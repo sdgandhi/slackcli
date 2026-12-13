@@ -1,4 +1,5 @@
-import { mkdir, readFile, writeFile, exists } from 'fs/promises';
+import { mkdir, readFile, writeFile } from 'fs/promises';
+import { existsSync } from 'node:fs';
 import { join } from 'path';
 import { homedir } from 'os';
 import type { WorkspacesData, WorkspaceConfig } from '../types/index.ts';
@@ -8,7 +9,7 @@ const WORKSPACES_FILE = join(CONFIG_DIR, 'workspaces.json');
 
 // Ensure config directory exists
 async function ensureConfigDir(): Promise<void> {
-  if (!await exists(CONFIG_DIR)) {
+  if (!existsSync(CONFIG_DIR)) {
     await mkdir(CONFIG_DIR, { recursive: true, mode: 0o700 });
   }
 }
@@ -17,7 +18,7 @@ async function ensureConfigDir(): Promise<void> {
 export async function loadWorkspaces(): Promise<WorkspacesData> {
   await ensureConfigDir();
 
-  if (!await exists(WORKSPACES_FILE)) {
+  if (!existsSync(WORKSPACES_FILE)) {
     return { workspaces: {} };
   }
 
